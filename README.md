@@ -22,7 +22,7 @@ Then open `http://localhost:8000`.
 
 ## Implemented prototype flows
 
-- Governance overview with sample KPI cards, framework coverage chart, evidence-flow diagram and prioritized alert cards.
+- Governance overview with sample KPI cards, framework coverage chart, animated evidence-flow diagram, selectable OpenAI GPT / Anthropic Claude / Google Gemini provider cards, and prioritized alert cards. Model providers are visual simulations only; no model API calls are made.
 - Regulatory graph with selectable framework, control and evidence nodes, plus a framework filter.
 - Control register with search, status filtering, detail drawer, status updates and simulated evidence metadata creation.
 - Policy and ISMS register with detail views, review and approval simulations, and CSV export.
