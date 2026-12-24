@@ -26,13 +26,13 @@ Then open `http://localhost:8000`.
 - Regulatory graph with selectable framework, control and evidence nodes, plus a framework filter.
 - Control register with search, status filtering, detail drawer, status updates and simulated evidence metadata creation.
 - Policy and ISMS register with detail views, review and approval simulations, and CSV export.
-- Governance agent catalogue with local run simulations and a session activity log.
+- Governance agent catalogue with local run simulations and a session activity log.\n- AI Assurance Observatory with synthetic fairness (selection-rate and equal-opportunity gaps), population-stability drift, groundedness, PII-pattern, prompt-injection, agent tool-budget and latency evaluations; filterable findings, local review/remediation statuses, run history and JSON report export.
 - Settings view with simulated connector state and browser-session toggles.
 - Global search, notifications, user menu, JSON audit snapshot export and responsive layout.
 
 ## Prototype boundaries
 
-This is a **front-end-only demonstration**. It has no backend, authentication, database, tenant isolation, live integrations, MCP server, real agent runtime, regulatory content feed, cryptographic evidence verification or audit-grade logging. All metrics, controls, policy records, graph mappings, alerts and events are synthetic examples. Buttons update only the current browser session. Do not enter confidential or production data.
+This is a **front-end-only demonstration**. It has no backend, authentication, database, tenant isolation, live integrations, MCP server, real agent runtime, regulatory content feed, cryptographic evidence verification or audit-grade logging. All metrics, controls, policy records, graph mappings, alerts and events are synthetic examples. Buttons update only the current browser session. The AI Assurance module executes local deterministic simulations against synthetic evaluation records; it does not call OpenAI, Anthropic, Google Gemini or any production AI system. Do not enter confidential or production data.
 
 Regulatory and standards mappings are illustrative and must be validated against authoritative sources, organisational scope and qualified legal/compliance review before any real use. This prototype does not certify, attest to, or determine compliance with ISO 27001, DORA, NIS2 or any other requirement.
 
