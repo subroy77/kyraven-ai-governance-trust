@@ -1,0 +1,56 @@
+name: Validate KYRAVEN static demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract inline application script
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline application script found in index.html")
+          Path("/tmp/kyraven-app.js").write_text(scripts[-1], encoding="utf-8")
+          print(f"Extracted {len(scripts[-1])} characters of JavaScript")
+          PY
+          node --check /tmp/kyraven-app.js
+
+      - name: Check required AI Assurance page elements
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              'id="page-assurance"',
+              'id="runAssurance"',
+              'id="assuranceMetricGrid"',
+              'id="assuranceFindings"',
+              'id="exportAssurance"',
+              'KYRAVEN',
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing expected application elements: " + ", ".join(missing))
+          print("Required KYRAVEN AI Assurance elements are present")
+          PY
