@@ -1,6 +1,10 @@
-# Northstar Governance Intelligence — Prototype v0.1
+# KYRAVEN — AI Governance & Trust Intelligence
 
-A responsive, browser-based prototype inspired by the supplied Governance Oversight Dashboard screenshot.
+**Prototype v0.1**
+
+A responsive, browser-based prototype for AI governance, risk oversight, trust operations and enterprise compliance workflows. The interface uses synthetic demonstration data.
+
+The visible product brand is **KYRAVEN**. The GitHub repository and Cloudflare Worker service identifier remain `ai-governance-oversight` as deployment identifiers; they do not change the product branding.
 
 ## Run it
 
